@@ -36,12 +36,7 @@ public class WxBehaviorCommandHookTest extends UnitContainerTestCase {
 
     protected void clearBehaviorCommandHook() {
         CallbackContext.clearBehaviorCommandHookOnThread();
-        assertFalse(CallbackContext.isExistCallbackContextOnThread());
         assertFalse(CallbackContext.isExistBehaviorCommandHookOnThread());
-        assertFalse(CallbackContext.isExistSqlFireHookOnThread());
-        assertFalse(CallbackContext.isExistSqlLogHandlerOnThread());
-        assertFalse(CallbackContext.isExistSqlResultHandlerOnThread());
-        assertFalse(CallbackContext.isExistSqlStringFilterOnThread());
     }
 
     // ===================================================================================

@@ -1,5 +1,5 @@
 ##
-## Copyright 2014-2026 the original author or authors.
+## Copyright 2014-2027 the original author or authors.
 ##
 ## Licensed under the Apache License, Version 2.0 (the "License");
 ## you may not use this file except in compliance with the License.
@@ -412,88 +412,152 @@ pre.spolicyviodisp {
 	width: 100%;
 	top: 0;
 	left: 0;
-	padding-top: 50px;
-	background-color: rgba(0, 0, 0, 0.5);
+	padding-top: 40px;
+	background-color: rgba(0, 0, 0, 0.4);
 }
 .decommentmodalcontent {
 	position: relative;
 	z-index: 10;
-	width: 50%;
+	width: 70%;
+	max-width: 650px;
 	margin: 0 auto;
-	border: 1px solid #999999;
-	padding: 15px;
+	padding: 28px 32px;
 	background-color: #fff8f8;
-	border-radius: 4px;
+	border-radius: 16px;
+	border: none;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 .decommentmodalcontent p {
 	font-size: 14px;
-	color: #222277;
+	color: #333;
+	margin-bottom: 6px;
+}
+.decomment-target-name {
+	display: inline-block;
+	background-color: #e8f0fe;
+	padding: 2px 8px;
+	border-radius: 4px;
+	font-weight: bold;
+	color: #1a73e8;
+}
+.decomment-editor {
+	margin-top: 10px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	overflow: hidden;
+	transition: border-color 0.2s;
+}
+.decomment-editor:focus-within {
+	border-color: #709dff;
 }
 .decommentinput {
 	display: block;
 	width: 100%;
-	margin-top: 10px;
+	padding: 8px;
 	font-size: 12px;
+	border: none;
+	border-radius: 0;
+	box-sizing: border-box;
+	resize: vertical;
+}
+.decommentinput:focus {
+	outline: none;
 }
 .decomment-alias-input-area {
-	margin-top: 10px;
+	margin-top: 20px;
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 12px;
 }
 .decomment-alias-label {
 	font-size: 12px;
-	color: #222277;
+	color: #555;
 	white-space: nowrap;
 }
 .decomment-alias-input {
 	flex: 1;
-	max-width: 300px;
+	max-width: 350px;
 	padding: 5px;
 	font-size: 12px;
-	border: 1px solid #ccc;
-	border-radius: 3px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	transition: border-color 0.2s;
 }
-.decommentmodal-ok-area {
-	text-align: right;
-	margin: 0em 1em 0em 0em
+.decomment-alias-input:focus {
+	outline: none;
+	border-color: #709dff;
+}
+.decommentmodal-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 24px;
+}
+.decommentmodal-guide-link {
+	font-size: 12px;
+	color: #5a8eff;
+	text-decoration: none;
+}
+.decommentmodal-guide-link:hover {
+	text-decoration: underline;
 }
 .decommentmodal-ok-btn {
 	display: inline-block;
-	margin: 0.5em 0em;
-	padding: 0.5em 1.5em 0.5em 1.5em;
+	padding: 0.6em 2.5em;
 	text-decoration: none;
-	border-radius: 3px;
+	border-radius: 10px;
 	font-weight: bold;
 	color: #FFF;
-	text-align: right;
-	background-image: -webkit-linear-gradient(45deg, #709dff 0%, #b0c9ff 100%);
-	background-image: linear-gradient(45deg, #709dff 0%, #b0c9ff 100%);
-	transition: .4s;
+	background-color: #5a8eff;
+	border: none;
+	cursor: pointer;
+	transition: background-color 0.2s;
 }
-.decommentmodal-ok-btn:hover{
-	background-image: -webkit-linear-gradient(45deg, #709dff 50%, #b0c9ff 100%);
-	background-image: linear-gradient(45deg, #709dff 50%, #b0c9ff 100%);
+.decommentmodal-ok-btn:hover {
+	background-color: #4a7eef;
 }
 .decommentmodal-close-btn {
 	position: absolute;
-	margin-left: 10px;
-	padding: 0;
-	right: 10px;
-	top: 5px;
+	right: 12px;
+	top: 12px;
 	cursor: pointer;
-	width: 28px;
-	height: 28px;
+	width: 32px;
+	height: 32px;
 	border: 0;
 	border-radius: 50%;
-	color: #657786;
-	font-size: 14px;
-	line-height: 24px;
+	color: #666;
+	font-size: 18px;
+	line-height: 32px;
 	text-align: center;
-	transition: box-shadow .15s ease-in-out;
+	transition: background-color 0.15s;
 }
 .decommentmodal-close-btn:hover {
-	background-color: #eed;
+	background-color: #f0f0f0;
+}
+.decomment-toolbar {
+	display: flex;
+	gap: 4px;
+	padding: 2px 6px;
+	background-color: #f6f8fa;
+	border-bottom: 1px solid #ddd;
+}
+.decomment-toolbar-btn {
+	width: 22px;
+	height: 22px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: transparent;
+	cursor: pointer;
+	font-size: 11px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.15s, border-color 0.15s;
+	padding: 0;
+}
+.decomment-toolbar-btn:hover {
+	background-color: #eaeef2;
+	border-color: #ddd;
 }
 .decomment-user-input {
 	display: none;
@@ -712,7 +776,7 @@ ${database.schemaDescription}
 <div class="keywordsearch">
 	<input type="text" id="incremental-search-field" tabindex=1 value="" placeholder="Table Search" />
 	<ul id="suggestion-list" class="suggestionarea"></ul>
-	<span class="searchmemo">*Push 'tab' (primary tab order)</span>
+	<span class="searchmemo">*Push 'shift + command (ctrl) + , (comma)'</span>
 </div>
 <table>
 	<thead>
@@ -787,7 +851,7 @@ $generator.parse("doc/html/table.vm", null, "table", $table)
 #else
 		<td>${classificationName}</td>
 #end
-		<td class="clstypecell">#if ($classificationTop.isTableClassification())table#else implicit#if ($classificationTop.isCheckImplicitSet())<br />(check)#end#end</td>
+		<td class="clstypecell">#if ($classificationTop.isTableClassification())table#else implicit#end</td>
 		<td>#if ($classificationTop.hasTopComment())${classificationTop.topCommentForSchemaHtml}#else &nbsp;#end</td>
 		<td>
 			<table class="child">
@@ -969,14 +1033,22 @@ ${schemaPolicyDisplay.policyMessageHtmlPreText}
 <div id="decomment-modal" class="decommentmodal">
 	<div class="decommentmodalcontent">
 		<div id="decomment-close" class="decommentmodal-close-btn"><span>x</span></div>
-		<p>Input the new comment of <span id="decomment-modal-column-info"></span></p>
-		<textarea id="decomment-input" class="decommentinput" rows="5"></textarea>
+		<p>Input the new comment of <span id="decomment-modal-column-info" class="decomment-target-name"></span></p>
+		<div class="decomment-editor">
+			<div class="decomment-toolbar">
+				<button type="button" class="decomment-toolbar-btn" id="decomment-toolbar-strikethrough" title="Strikethrough (~~text~~)"><s>S</s></button>
+			</div>
+			<textarea id="decomment-input" class="decommentinput" rows="11"></textarea>
+		</div>
 		<div class="decomment-alias-input-area">
 			<label for="decomment-alias-input" class="decomment-alias-label">Alias:</label>
 			<input type="text" id="decomment-alias-input" class="decomment-alias-input"/>
 		</div>
 		<div id="decomment-user-input" class="decomment-user-input"><input type="text" id="decomment-user-name" class="decomment-user-name" placeholder="User name"/><span class="decomment-user-name-desc">*required (saved in cookie)</span></div>
-		<div class="decommentmodal-ok-area"><button id="decomment-ok" class="decommentmodal-ok-btn">OK</button></div>
+		<div class="decommentmodal-footer">
+			<a href="https://jflute.hatenadiary.jp/entry/20170628/letsdbcomment" target="_blank" class="decommentmodal-guide-link">Learn more</a>
+			<button id="decomment-ok" class="decommentmodal-ok-btn">OK</button>
+		</div>
 	</div>
 </div>
 <!-- Notification Banner for informational messages -->
@@ -1169,20 +1241,20 @@ Incremental.prototype = {
 	 * Select suggestion
 	 */
 	selectSuggestion: function (ev) {
-		var keyCode = ev.keyCode,
+		var key = ev.key,
 			visibleChildNodes = this.filterVisibleChild(),
 			prevIdx;
 
-		if (keyCode === 38 || keyCode === 40) {
+		if (key === 'ArrowUp' || key === 'ArrowDown') {
 
 			if (visibleChildNodes.length) {
 				prevIdx = this.suggestionIdx;
 
-				if (keyCode === 40 && this.suggestionIdx < visibleChildNodes.length - 1) {
+				if (key === 'ArrowDown' && this.suggestionIdx < visibleChildNodes.length - 1) {
 					this.suggestionIdx++;
 				}
 
-				if (keyCode === 38 && this.suggestionIdx > 0) {
+				if (key === 'ArrowUp' && this.suggestionIdx > 0) {
 					this.suggestionIdx--;
 				}
 
@@ -1209,7 +1281,7 @@ Incremental.prototype = {
 	 * @param {Object} ev
 	 */
 	setInputValue: function (ev) {
-		var keyCode = ev.keyCode,
+		var key = ev.key,
 			visibleChildNodes = this.filterVisibleChild(),
 			currentSuggestionTxt,
 			selectedSection;
@@ -1217,7 +1289,7 @@ Incremental.prototype = {
 		if (visibleChildNodes.length) {
 			currentSuggestionTxt = this.util.getElemTxt(visibleChildNodes[this.suggestionIdx]);
 
-			if (keyCode === 13) {
+			if (key === 'Enter') {
 				this.targetInput.value = currentSuggestionTxt;
 				selectedSection = this.getSelectedSection(visibleChildNodes[this.suggestionIdx]);
 				this.clearSuggestion();
@@ -1540,7 +1612,20 @@ var DecommentUtil = new function(){
 		if (!decomment) {
 			return '';
 		}
-		return decomment.replace(/(?:dfalias|shalias):\s*\{[^}]*\}\s*\n?/g, '').trim();
+		var result = decomment.replace(/(?:dfalias|shalias):\s*\{[^}]*\}\s*\n?/g, '');
+		// remove leading <br> to prevent empty line when opening in plain schema html
+		return result.replace(/^<br\s*\/?>/i, '').trim();
+	},
+	/**
+	 * Render strikethrough markdown syntax (~~text~~) as HTML del tags for display.
+	 * @param {string} string - decomment text where text wrapped in ~~ is the strikethrough target (e.g. ~~foo~~ renders foo as strikethrough)
+	 * @returns {string} text with ~~text~~ converted to <del>text</del>
+	 */
+	this.renderStrikethrough = function(string) {
+		if (!string) {
+			return string;
+		}
+		return string.replace(/~~(.+?)~~/g, '<del>$1</del>');
 	}
 }
 
@@ -2083,7 +2168,7 @@ PickupTableProperty.prototype = {
 			var decomment = this.decomments[key];
 			// strip dfalias:{} or shalias:{} from display
 			var cleanBody = DecommentUtil.removeAliasFromDecomment(decomment.body);
-			displayComment += cleanBody;
+			displayComment += DecommentUtil.renderStrikethrough(cleanBody);
 			if (this.isConflict() && decomment.pieceGitBranch) {
 				displayComment += '\n=======' + decomment.pieceGitBranch + ' (' + decomment.pieceOwner + ')';
 				if (key < commentCount - 1) {
@@ -2128,11 +2213,15 @@ PickupTableProperty.prototype = {
 	 * @return {string} display html comment
 	 */
 	getDisplayHtmlComment: function() {
-		var child = this.selectTargetHtmlElements()[0].childNodes[0];
-		if (child != null && child.nodeName === "#text") {
-			return child.nodeValue.trim();
+		var element = this.selectTargetHtmlElements()[0];
+		if (!element) {
+			return "";
 		}
-		return ""
+		var html = element.innerHTML.replace(/<span>@author\([^)]*\)<\/span>/g, '').trim();
+		if (html === '&nbsp;') {
+			return '';
+		}
+		return html.replace(/<del>([\s\S]+?)<\/del>/g, '~~$1~~');
 	},
 
 	/**
@@ -2324,7 +2413,7 @@ PickupColumnProperty.prototype = {
 			var decomment = this.decomments[key];
 			// strip dfalias:{} or shalias:{} from display
 			var cleanBody = DecommentUtil.removeAliasFromDecomment(decomment.body);
-			displayComment += cleanBody;
+			displayComment += DecommentUtil.renderStrikethrough(cleanBody);
 			if (this.isConflict() && decomment.pieceGitBranch) {
 				displayComment += '\n=======' + decomment.pieceGitBranch + ' (' + decomment.pieceOwner + ')';
 				if (key < commentCount - 1) {
@@ -2366,11 +2455,15 @@ PickupColumnProperty.prototype = {
 	 * @return {string} display html comment
 	 */
 	getDisplayHtmlComment: function() {
-		var child = this.selectTargetHtmlElement().childNodes[0];
-		if (child != null && child.nodeName === "#text") {
-			return child.nodeValue.trim();
+		var element = this.selectTargetHtmlElement();
+		if (!element) {
+			return "";
 		}
-		return ""
+		var html = element.innerHTML.replace(/<span>@author\([^)]*\)<\/span>/g, '').trim();
+		if (html === '&nbsp;') {
+			return '';
+		}
+		return html.replace(/<del>([\s\S]+?)<\/del>/g, '~~$1~~');
 	},
 
 	/**
@@ -2472,6 +2565,50 @@ PickupColumnProperty.prototype = {
 //
 // _/_/_/_/_/_/_/_/
 /**
+ * Apply formatting syntax around selected text in a textarea.
+ * If no text is selected, inserts the syntax markers and places the cursor between them.
+ * @param {HTMLTextAreaElement} textarea - the textarea element containing the text to format
+ * @param {string} syntax - the wrapping marker to apply around the selected text (e.g. '~~' for strikethrough)
+ */
+function applyFormatting(textarea, syntax) {
+	var start = textarea.selectionStart;
+	var end = textarea.selectionEnd;
+	var selectedText = textarea.value.substring(start, end);
+
+	// focus first: execCommand requires the textarea to be focused to know where to act
+	textarea.focus();
+	if (selectedText.length === 0) {
+		// no selection: insert empty markers and place cursor between them (e.g. "~~~~" -> cursor in middle)
+		document.execCommand('insertText', false, syntax + syntax);
+		textarea.setSelectionRange(start + syntax.length, start + syntax.length);
+	} else {
+		var lines = selectedText.split('\n');
+		// toggle off only if every non-empty line is already wrapped
+		var allWrapped = lines.every(function(line) {
+			return line.length === 0 || (line.startsWith(syntax) && line.endsWith(syntax) && line.length > syntax.length * 2);
+		});
+		if (allWrapped) {
+			// already wrapped on all lines: strip markers from each line individually
+			var unwrapped = lines.map(function(line) {
+				return line.length === 0 ? line : line.slice(syntax.length, -syntax.length);
+			}).join('\n');
+			document.execCommand('insertText', false, unwrapped);
+			textarea.setSelectionRange(start, start + unwrapped.length);
+		} else {
+			// not wrapped: apply markers to each non-empty line individually, skipping already-wrapped lines
+			// execCommand is used instead of textarea.value= to preserve the browser's native undo stack (Cmd+Z)
+			var wrapped = lines.map(function(line) {
+				if (line.length === 0) { return line; }
+				if (line.startsWith(syntax) && line.endsWith(syntax) && line.length > syntax.length * 2) { return line; }
+				return syntax + line + syntax;
+			}).join('\n');
+			document.execCommand('insertText', false, wrapped);
+			textarea.setSelectionRange(start, start + wrapped.length);
+		}
+	}
+}
+
+/**
  * @author deco
  * @author cabos
  * @author jflute
@@ -2506,6 +2643,7 @@ Decomment.prototype = {
 		} else { // #plain_opening
 			this.reflectEmbeddedPickup();
 		}
+		this.setupFormattingToolbar();
 	},
 
 	/**
@@ -2596,6 +2734,11 @@ Decomment.prototype = {
 			var tableName = table.querySelector('.namecell').getAttribute('data-name');
 			var commentElement = table.querySelector('.commentcell');
 			that.setupSaveTableClickEvent(tableName, commentElement);
+			// also setup click event on alias cell if it exists
+			var aliasElement = table.querySelector('.aliascell');
+			if (aliasElement) {
+				that.setupSaveTableClickEvent(tableName, aliasElement, { focusTarget: 'alias' });
+			}
 		});
 		var commentTables = document.querySelectorAll('.tablecomment')
 		Array.prototype.forEach.call(commentTables, function (tableElement) {
@@ -2614,10 +2757,11 @@ Decomment.prototype = {
 	 * Setup save table comment click event to html
 	 * @param {string} tableName - Table name
 	 * @param {Object} commentElement - Comment element
+	 * @param {object} options - Options object (e.g. { focusTarget: 'alias' })
 	 */
-	setupSaveTableClickEvent: function(tableName, commentElement) {
+	setupSaveTableClickEvent: function(tableName, commentElement, options) {
 		var tableProperty = this.storeClient.getTablePickup(tableName) || new PickupTableProperty(tableName, null)
-		commentElement.onclick = this.createSaveDecommentFunction(tableProperty);
+		commentElement.onclick = this.createSaveDecommentFunction(tableProperty, options);
 	},
 
 	/**
@@ -2638,6 +2782,12 @@ Decomment.prototype = {
 				var columnName = column.querySelector('.columnnamecell').innerText.trim();
 				var columnProperty = that.storeClient.getColumnPickup(tableName, columnName) || new PickupTableProperty(tableName, columnName)
 				commentElement.onclick = that.createSaveDecommentFunction(columnProperty);
+
+				// also setup click event on alias cell if it exists
+				var aliasElement = column.querySelector('.aliascell');
+				if (aliasElement) {
+					aliasElement.onclick = that.createSaveDecommentFunction(columnProperty, { focusTarget: 'alias' });
+				}
 			});
 		});
 	},
@@ -2645,10 +2795,12 @@ Decomment.prototype = {
 	/**
  	 * Create save decomment function
 	 * param {object} commentProperty - Comment property
+	 * param {object} options - Options object (e.g. { focusTarget: 'alias' })
 	 * returns {function} Save decomment function
 	 */
-	createSaveDecommentFunction: function (commentProperty) {
+	createSaveDecommentFunction: function (commentProperty, options) {
 		var that = this;
+		options = options || {};
  		return function () {
 			// prevent modal from opening if user is selecting text (for copy/paste)
 			var selection = window.getSelection();
@@ -2666,12 +2818,18 @@ Decomment.prototype = {
 			// Clean comment without dfalias:{} or shalias:{} in textarea
 			var cleanComment = DecommentUtil.removeAliasFromDecomment(previousWholeComment);
 			inputElement.value = cleanComment;
-			inputElement.focus();
 
 			// populate alias input
 			var aliasInputElement = document.getElementById("decomment-alias-input");
 			var previousAlias = commentProperty.getCurrentDisplayedAlias();
 			aliasInputElement.value = previousAlias;
+
+			// focus on alias input if opened from alias cell, otherwise focus on comment input
+			if (options.focusTarget === 'alias') {
+				aliasInputElement.focus();
+			} else {
+				inputElement.focus();
+			}
 
 			document.getElementById("decomment-close").onclick = function () {
 				modalElement.style.display = "none";
@@ -2765,10 +2923,16 @@ Decomment.prototype = {
 	 */
 	setupKeyDownEvent : function() {
 		document.onkeydown = function (e) {
-			// ESC
-			if(e.keyCode == 27){
-				var modalElement = document.getElementById("decomment-modal");
+			var modalElement = document.getElementById("decomment-modal");
+			// ESC to close modal
+			if (e.key === 'Escape') {
 				modalElement.style.display = "none";
+			}
+			// Cmd+Enter (Mac) or Ctrl+Enter (Windows) to submit
+			if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+				if (modalElement.style.display !== "none") {
+					document.getElementById("decomment-ok").click();
+				}
 			}
 		}
 	},
@@ -2832,6 +2996,24 @@ Decomment.prototype = {
 	getTableNameFromElement: function (table) {
 		var previousElement = table.previousElementSibling;
 		return previousElement.value;
+	},
+
+	/**
+	 * Setup formatting toolbar button events
+	 */
+	setupFormattingToolbar: function() {
+		var textarea = document.getElementById('decomment-input');
+		var buttons = [
+			{ id: 'decomment-toolbar-strikethrough', syntax: '~~' }
+		];
+		buttons.forEach(function(btn) {
+			var el = document.getElementById(btn.id);
+			if (!el) { return; }
+			el.addEventListener('mousedown', function(e) {
+				e.preventDefault();
+				applyFormatting(textarea, btn.syntax);
+			});
+		});
 	},
 
 	/**
